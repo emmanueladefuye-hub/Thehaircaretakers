@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   keywords: ["Natural Hair Salon", "Lagos", "Hair Care", "Beauty Salon Nigeria"],
 };
 
+import { DevToggle } from "@/components/dev/DevToggle";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -29,6 +31,7 @@ export default function RootLayout({
     <html lang="en" className={`${outfit.variable} ${inter.variable} scroll-smooth`}>
       <body className="antialiased">
         {children}
+        <DevToggle />
       </body>
     </html>
   );

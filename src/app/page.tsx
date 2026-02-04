@@ -28,10 +28,13 @@ export default function Home() {
         {/* Background Image Overlay */}
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-b from-dark/60 via-dark/40 to-dark z-10" />
-          <img
-            src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=2000&auto=format&fit=crop"
+          <Image
+            src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=70&w=1200&auto=format&fit=crop"
             alt="Natural Hair"
-            className="w-full h-full object-cover scale-105"
+            fill
+            priority
+            className="object-cover scale-105"
+            sizes="100vw"
           />
         </div>
 
@@ -41,14 +44,14 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/20 text-primary border border-primary/30 font-bold text-xs uppercase tracking-widest mb-6">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/20 text-primary border border-primary/30 font-bold text-[10px] sm:text-xs uppercase tracking-wider sm:tracking-widest mb-6">
               Expert Natural Hair Care In Lagos
             </span>
-            <h1 className="text-5xl md:text-8xl font-display font-black leading-tight mb-6 uppercase">
-              THE HAIRCARE<span className="text-secondary italic">TAKERS</span> <br />
+            <h1 className="text-3xl sm:text-5xl md:text-8xl font-display font-black leading-[1.1] mb-6 uppercase tracking-tighter">
+              THE HAIRCARE<span className="text-secondary italic">TAKERS</span>{" "}
               <span className="text-gradient">BEAUTY SALON.</span>
             </h1>
-            <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed">
+            <p className="text-base md:text-xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed px-4 sm:px-0">
               Tailored natural hair treatments and styling dedicated to giving you the length and health you deserve.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -84,7 +87,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
-              <h2 className="text-4xl md:text-6xl font-display font-black mb-4">
+              <h2 className="text-3xl md:text-6xl font-display font-black mb-4">
                 Our <span className="text-primary italic">Signature</span> Services
               </h2>
               <p className="text-white/60 max-w-xl text-lg">
@@ -116,10 +119,13 @@ export default function Home() {
             <div className="absolute -top-10 -left-10 w-40 h-40 bg-primary/20 rounded-full blur-3xl" />
             <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-secondary/20 rounded-full blur-3xl" />
             <div className="rounded-[40px] overflow-hidden border-8 border-white/5 rotate-2">
-              <img
-                src="https://images.unsplash.com/photo-1590439471364-192aa70c0b53?q=80&w=1200&auto=format&fit=crop"
+              <Image
+                src="https://images.unsplash.com/photo-1590439471364-192aa70c0b53?q=70&w=800&auto=format&fit=crop"
                 alt="Hair Styling"
+                width={800}
+                height={1000}
                 className="w-full h-auto"
+                sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
           </motion.div>
@@ -150,6 +156,41 @@ export default function Home() {
                   Join The Hair Journey
                 </a>
               </Button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Blog Section (Coming Soon) */}
+      <section id="blog" className="py-24 px-6 relative overflow-hidden">
+        <div className="absolute inset-0 z-0 opacity-20">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-primary/30 rounded-full blur-[120px]" />
+        </div>
+
+        <div className="max-w-7xl mx-auto relative z-10 text-center">
+          <motion.div {...fadeInUp}>
+            <span className="inline-block px-4 py-1.5 rounded-full bg-secondary/10 text-secondary border border-secondary/20 font-bold text-[10px] uppercase tracking-widest mb-6">
+              Educational Content
+            </span>
+            <h2 className="text-4xl md:text-6xl font-display font-black mb-8">
+              The <span className="text-secondary italic">Haircare</span> Blog
+            </h2>
+
+            <div className="max-w-3xl mx-auto bg-dark/40 backdrop-blur-xl border border-white/10 rounded-[40px] p-12 relative overflow-hidden group">
+              <div className="absolute inset-0 bg-vibrant-gradient opacity-0 group-hover:opacity-10 transition-opacity duration-700" />
+              <div className="relative z-10">
+                <div className="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-8">
+                  <Scissors className="text-primary w-10 h-10 animate-pulse" />
+                </div>
+                <h3 className="text-3xl font-display font-bold mb-4 uppercase tracking-tighter">Coming Soon</h3>
+                <p className="text-white/60 text-lg mb-8 leading-relaxed">
+                  We're curating exclusive natural hair care guides, product reviews, and growth secrets just for you. Get ready to elevate your hair game.
+                </p>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                  <Button variant="outline" className="rounded-full px-8">Notify Me</Button>
+                  <span className="text-white/40 text-sm italic">Stay tuned for the launch!</span>
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -213,10 +254,12 @@ export default function Home() {
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center gap-3 mb-6">
               <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-primary/20 bg-white">
-                <img
+                <Image
                   src="/logo.png"
                   alt="The Haircaretakers Logo"
-                  className="w-full h-full object-cover"
+                  width={48}
+                  height={48}
+                  className="object-cover"
                 />
               </div>
               <span className="font-display font-black text-2xl tracking-tighter uppercase">
